@@ -1,0 +1,60 @@
+<!-- Journal page illustration: notebook, reminder, and workspace card. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" fill="none">
+  <defs>
+    <linearGradient id="backdrop" x1="84" y1="66" x2="1097" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D9E5D4"/>
+      <stop offset="1" stop-color="#B9C9B0"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="415" y1="112" x2="969" y2="733" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDF8"/>
+      <stop offset="1" stop-color="#F3EFE4"/>
+    </linearGradient>
+    <filter id="shadow" x="271" y="62" width="729" height="737" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="18"/>
+      <feGaussianBlur stdDeviation="22"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 0.12 0 0 0 0 0.17 0 0 0 0 0.12 0 0 0 0.23 0"/>
+      <feBlend in2="BackgroundImageFix" result="effect1_dropShadow"/>
+      <feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="820" rx="28" fill="url(#backdrop)"/>
+  <circle cx="1000" cy="158" r="95" fill="#EDF2E8" fill-opacity=".4"/>
+  <circle cx="183" cy="699" r="134" fill="#E8EEE2" fill-opacity=".38"/>
+  <path d="M75 132h194M75 156h118M1007 681h117M1038 705h86" stroke="#71886D" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
+  <g filter="url(#shadow)">
+    <rect x="329" y="115" width="555" height="623" rx="13" fill="url(#paper)" stroke="#DDD8C9"/>
+    <rect x="329" y="115" width="20" height="623" rx="10" fill="#E9E3D6"/>
+    <path d="M380 192h449" stroke="#DDD8C9"/>
+    <text x="382" y="177" fill="#87917E" font-family="Arial,sans-serif" font-size="12" letter-spacing="2.4">PERSONAL NOTEBOOK</text>
+    <text x="791" y="177" fill="#9A9B8C" font-family="Arial,sans-serif" font-size="11" letter-spacing="1.5">TUESDAY · 08:42</text>
+    <text x="382" y="259" fill="#374638" font-family="Georgia,serif" font-size="48">Things I noticed</text>
+    <text x="382" y="313" fill="#374638" font-family="Georgia,serif" font-size="48">on the way home.</text>
+    <rect x="382" y="354" width="359" height="17" rx="3" fill="#D9E7C8"/>
+    <text x="386" y="368" fill="#485644" font-family="Georgia,serif" font-size="16">The light changed before the rain arrived.</text>
+    <text x="382" y="415" fill="#667060" font-family="Georgia,serif" font-size="16">A quiet walk can make room for a thought</text>
+    <text x="382" y="444" fill="#667060" font-family="Georgia,serif" font-size="16">that has been waiting all day.</text>
+    <path d="M382 480h444M382 513h444M382 546h367M382 579h444" stroke="#D8DDD2" stroke-linecap="round"/>
+    <rect x="382" y="624" width="219" height="51" rx="7" fill="#F6EFCF" stroke="#E8DEB9"/>
+    <path d="M400 645l6 6 11-13" stroke="#9A8851" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <text x="430" y="647" fill="#887849" font-family="Arial,sans-serif" font-size="11" letter-spacing=".5">A LITTLE REMINDER</text>
+    <text x="430" y="664" fill="#625B46" font-family="Georgia,serif" font-size="13">Keep noticing.</text>
+  </g>
+  <g transform="rotate(-7 232 290)">
+    <rect x="92" y="228" width="274" height="151" rx="9" fill="#F3DFA0"/>
+    <circle cx="119" cy="254" r="5" fill="#B49C5C"/>
+    <text x="137" y="258" fill="#887746" font-family="Arial,sans-serif" font-size="11" letter-spacing="1.4">THOUGHT TO KEEP</text>
+    <text x="120" y="306" fill="#514B3C" font-family="Georgia,serif" font-size="22">Write it down</text>
+    <text x="120" y="337" fill="#514B3C" font-family="Georgia,serif" font-size="22">before it wanders.</text>
+  </g>
+  <g transform="rotate(8 970 527)">
+    <rect x="900" y="458" width="201" height="126" rx="9" fill="#24342A"/>
+    <text x="923" y="491" fill="#AFC3A5" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.5">YOUR PERSONAL SPACE</text>
+    <path d="M923 510h153" stroke="#FFFFFF" stroke-opacity=".15"/>
+    <circle cx="930" cy="538" r="4" fill="#B3C99F"/>
+    <text x="944" y="542" fill="#E8EEE5" font-family="Arial,sans-serif" font-size="12">A page at a time</text>
+    <text x="923" y="565" fill="#9CAA98" font-family="Arial,sans-serif" font-size="10">Just for you.</text>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+rules_version = '2';
+
+// Restrict every user's record collection to that authenticated owner.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/records/{recordId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

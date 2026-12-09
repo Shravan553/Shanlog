@@ -1,0 +1,56 @@
+/* Global theme tokens and browser-wide base styles shared by all pages. */
+:root {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  color: #e8ece8;
+  background: #101210;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  color-scheme: dark;
+  --paper: #191c19;
+  --canvas: #101210;
+  --ink: #e8ece8;
+  --muted: #9ba39b;
+  --line: #303630;
+  --green: #9dbb9c;
+  --green-dark: #719773;
+  --green-pale: #26332a;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+
+/* Override the same design tokens when the user selects light mode. */
+:root[data-theme='light'] {
+  color: #242a25;
+  background: #f7f7f4;
+  color-scheme: light;
+  --paper: #fff;
+  --canvas: #f7f7f4;
+  --ink: #202720;
+  --muted: #858b82;
+  --line: #e9ebe5;
+  --green: #537558;
+  --green-dark: #3c6348;
+  --green-pale: #edf3ec;
+}
+
+/* Normalize sizing and preserve a visible keyboard-focus indicator. */
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid #9bbd99;
+  outline-offset: 2px;
+}
+
+::selection { color: #233e2a; background: #d7e5d5; }

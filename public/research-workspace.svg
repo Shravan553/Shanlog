@@ -1,0 +1,61 @@
+<!-- Research page illustration: project question linked to notes and sources. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" fill="none">
+  <defs>
+    <linearGradient id="board" x1="83" y1="57" x2="1118" y2="782" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E7E5D4"/>
+      <stop offset="1" stop-color="#CFD6BE"/>
+    </linearGradient>
+    <filter id="cardShadow" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="13" stdDeviation="13" flood-color="#28372B" flood-opacity=".17"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="820" rx="28" fill="url(#board)"/>
+  <path d="M0 151h1200M0 668h1200" stroke="#B5BEA7" stroke-opacity=".5"/>
+  <circle cx="1044" cy="141" r="95" fill="#F7F5E9" fill-opacity=".52"/>
+  <text x="73" y="82" fill="#64715D" font-family="Arial,sans-serif" font-size="12" letter-spacing="2.4">SHANLOG · RESEARCH WORK</text>
+  <text x="73" y="119" fill="#3C4B3B" font-family="Georgia,serif" font-size="28">A place for the questions you follow.</text>
+  <path d="M335 386C430 295 466 281 557 314M649 326C745 263 781 240 856 270M625 375C716 439 760 484 832 516M520 403C435 475 398 517 326 554" stroke="#87977B" stroke-width="3" stroke-dasharray="7 11" stroke-linecap="round"/>
+  <circle cx="417" cy="316" r="7" fill="#87977B"/>
+  <circle cx="752" cy="272" r="7" fill="#87977B"/>
+  <circle cx="744" cy="460" r="7" fill="#87977B"/>
+  <circle cx="410" cy="486" r="7" fill="#87977B"/>
+  <g filter="url(#cardShadow)">
+    <rect x="386" y="264" width="392" height="221" rx="14" fill="#26372C"/>
+    <rect x="410" y="289" width="37" height="37" rx="10" fill="#405741"/>
+    <path d="M422 307h13M428.5 300.5v13" stroke="#C1D2B8" stroke-linecap="round" stroke-width="2"/>
+    <text x="463" y="304" fill="#AFC2A8" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.8">CURRENT QUESTION</text>
+    <text x="410" y="366" fill="#F1F2E9" font-family="Georgia,serif" font-size="29">How do neighborhood</text>
+    <text x="410" y="404" fill="#F1F2E9" font-family="Georgia,serif" font-size="29">gardens change a place?</text>
+    <path d="M410 434h337" stroke="#FFFFFF" stroke-opacity=".16"/>
+    <text x="410" y="461" fill="#AEB8A9" font-family="Arial,sans-serif" font-size="11">OPEN PROJECT · 4 FIELD NOTES · 2 SOURCES</text>
+  </g>
+  <g filter="url(#cardShadow)" transform="rotate(-4 227 332)">
+    <rect x="77" y="235" width="260" height="185" rx="10" fill="#FBF8EE"/>
+    <rect x="77" y="235" width="260" height="12" rx="6" fill="#A8B58D"/>
+    <text x="101" y="281" fill="#7B896F" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.5">BACKGROUND NOTE</text>
+    <text x="101" y="315" fill="#43513F" font-family="Georgia,serif" font-size="20">The first question</text>
+    <text x="101" y="344" fill="#6F7766" font-family="Georgia,serif" font-size="13">Who uses these spaces,</text>
+    <text x="101" y="364" fill="#6F7766" font-family="Georgia,serif" font-size="13">and what makes them last?</text>
+    <rect x="101" y="385" width="68" height="20" rx="10" fill="#EEF1E5"/>
+    <text x="114" y="399" fill="#75816A" font-family="Arial,sans-serif" font-size="9">#community</text>
+  </g>
+  <g filter="url(#cardShadow)" transform="rotate(4 977 326)">
+    <rect x="849" y="220" width="276" height="188" rx="10" fill="#FBF8EE"/>
+    <text x="875" y="260" fill="#9B8759" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.5">SOURCE TO REVISIT</text>
+    <rect x="875" y="279" width="56" height="56" rx="8" fill="#E6E9D9"/>
+    <path d="M888 320l12-15 9 10 7-8 9 13h-37z" fill="#91A17E"/>
+    <circle cx="900" cy="293" r="4" fill="#D4B974"/>
+    <text x="946" y="299" fill="#3F4A3C" font-family="Georgia,serif" font-size="16">Growing Together</text>
+    <text x="946" y="322" fill="#7F877A" font-family="Arial,sans-serif" font-size="10">Field report · 2025</text>
+    <path d="M875 356h224" stroke="#E2E2D6"/>
+    <text x="875" y="381" fill="#677262" font-family="Arial,sans-serif" font-size="11">A community garden study</text>
+  </g>
+  <g filter="url(#cardShadow)" transform="rotate(-3 961 567)">
+    <rect x="820" y="493" width="282" height="148" rx="10" fill="#F5E9BF"/>
+    <text x="845" y="526" fill="#8C794C" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.5">FIELD NOTE · MAY 12</text>
+    <text x="845" y="565" fill="#514B3B" font-family="Georgia,serif" font-size="18">“People came first;</text>
+    <text x="845" y="591" fill="#514B3B" font-family="Georgia,serif" font-size="18">the garden followed.”</text>
+    <text x="845" y="619" fill="#8C815D" font-family="Arial,sans-serif" font-size="10">A line worth checking.</text>
+  </g>
+  <text x="73" y="748" fill="#79836F" font-family="Arial,sans-serif" font-size="11" letter-spacing="1.3">CONNECT IDEAS · KEEP SOURCES CLOSE · RETURN TO THE THREAD</text>
+</svg>

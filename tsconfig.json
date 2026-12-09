@@ -1,0 +1,8 @@
+// Root references for the browser app and the Node-based Vite configuration.
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}

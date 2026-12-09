@@ -1,0 +1,62 @@
+<!-- Articles page illustration: clipping, source, image, and takeaway. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" fill="none">
+  <defs>
+    <linearGradient id="desk" x1="95" y1="63" x2="1095" y2="787" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9DDC7"/>
+      <stop offset="1" stop-color="#D6C6AA"/>
+    </linearGradient>
+    <linearGradient id="photo" x1="512" y1="244" x2="865" y2="492" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B9C7B1"/>
+      <stop offset="1" stop-color="#738B75"/>
+    </linearGradient>
+    <filter id="paperShadow" x="240" y="69" width="777" height="718" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="15"/>
+      <feGaussianBlur stdDeviation="19"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 0.2 0 0 0 0 0.15 0 0 0 0 0.08 0 0 0 0.2 0"/>
+      <feBlend in2="BackgroundImageFix" result="effect1_dropShadow"/>
+      <feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="820" rx="28" fill="url(#desk)"/>
+  <path d="M95 115h141M964 694h144" stroke="#A39477" stroke-opacity=".38" stroke-width="2" stroke-linecap="round"/>
+  <g transform="rotate(-5 216 568)">
+    <rect x="84" y="464" width="279" height="179" rx="10" fill="#F2DFAD"/>
+    <text x="109" y="497" fill="#907B4E" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.5">SAVE THE TAKEAWAY</text>
+    <text x="109" y="539" fill="#514A3B" font-family="Georgia,serif" font-size="20">What will you</text>
+    <text x="109" y="568" fill="#514A3B" font-family="Georgia,serif" font-size="20">want to remember?</text>
+    <path d="M109 596h210" stroke="#BCAF8C"/>
+    <text x="109" y="621" fill="#847750" font-family="Arial,sans-serif" font-size="10">A PERSONAL CLIPPING FILE</text>
+  </g>
+  <g filter="url(#paperShadow)">
+    <rect x="305" y="105" width="641" height="612" rx="12" fill="#FFFCF5" stroke="#DED4C2"/>
+    <rect x="305" y="105" width="641" height="10" rx="5" fill="#A98C54"/>
+    <text x="352" y="158" fill="#8D8064" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">CLIPPINGS &amp; SOURCES</text>
+    <text x="852" y="158" fill="#9A9486" font-family="Arial,sans-serif" font-size="10" letter-spacing="1">NO. 08</text>
+    <path d="M352 177h547" stroke="#E3DCCF"/>
+    <text x="352" y="220" fill="#4B574A" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.7">THE CITY REVIEW · MAY 18, 2025</text>
+    <text x="352" y="264" fill="#313F34" font-family="Georgia,serif" font-size="31">The small parks changing</text>
+    <text x="352" y="302" fill="#313F34" font-family="Georgia,serif" font-size="31">how a neighborhood feels</text>
+    <rect x="352" y="328" width="547" height="188" rx="6" fill="url(#photo)"/>
+    <circle cx="799" cy="368" r="25" fill="#EBD798"/>
+    <path d="M352 463l116-94 71 59 82-91 137 113 83-71 158 137H352v-50z" fill="#667D65"/>
+    <path d="M352 483l131-62 83 39 111-55 86 55 88-38 148 86H352v-25z" fill="#526B59" fill-opacity=".8"/>
+    <rect x="372" y="450" width="54" height="66" rx="3" fill="#E6D6AD"/>
+    <path d="M384 516v-45h30v45" stroke="#897B5C" stroke-width="3"/>
+    <text x="352" y="547" fill="#71806E" font-family="Arial,sans-serif" font-size="9" letter-spacing="1">IMAGE CLIPPING</text>
+    <text x="352" y="586" fill="#636E5E" font-family="Georgia,serif" font-size="14">A closer look at the pocket parks connecting neighbors</text>
+    <rect x="352" y="612" width="547" height="73" rx="7" fill="#F4F1E5" stroke="#E8E1D2"/>
+    <rect x="370" y="629" width="4" height="37" rx="2" fill="#A88A50"/>
+    <text x="388" y="641" fill="#9B8657" font-family="Arial,sans-serif" font-size="9" letter-spacing="1.3">THE TAKEAWAY</text>
+    <text x="388" y="662" fill="#4C584A" font-family="Georgia,serif" font-size="13">Shared green space can turn an unused lot into a meeting place.</text>
+  </g>
+  <g transform="rotate(6 1000 333)">
+    <rect x="947" y="268" width="172" height="125" rx="9" fill="#26382D"/>
+    <circle cx="976" cy="297" r="5" fill="#B9C89B"/>
+    <text x="992" y="301" fill="#DCE5D8" font-family="Arial,sans-serif" font-size="10" letter-spacing="1">SOURCE LINK</text>
+    <path d="M972 323h120M972 343h93M972 363h105" stroke="#879587" stroke-opacity=".65" stroke-width="2" stroke-linecap="round"/>
+    <path d="M1080 365l8 8 15-17" stroke="#B9C89B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  </g>
+</svg>
