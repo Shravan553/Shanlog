@@ -1023,6 +1023,28 @@
 .auth-dialog .auth-terms-check input { width: 15px; height: 15px; flex: 0 0 auto; margin: 1px 0 0; accent-color: #668964; }
 .auth-dialog .auth-terms-check a { color: var(--landing-accent); text-decoration: underline; text-underline-offset: 2px; }
 .auth-dialog .setup-notice { margin-top: 0; }
+.auth-provider-section { display: grid; gap: 9px; margin: 2px 0 16px; }
+.auth-provider-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.auth-provider-button,
+.auth-phone-button { min-height: 43px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid var(--landing-line); border-radius: 7px; color: var(--landing-text); background: var(--landing-bg); font-size: 10px; font-weight: 600; }
+.auth-provider-button:hover:not(:disabled),
+.auth-phone-button:hover:not(:disabled) { border-color: var(--landing-accent); background: var(--landing-surface-soft); }
+.auth-provider-button:disabled,
+.auth-phone-button:disabled { opacity: .55; cursor: not-allowed; }
+.auth-phone-button { width: 100%; }
+.provider-mark { width: 22px; height: 22px; display: inline-grid; flex: 0 0 auto; place-items: center; border-radius: 50%; font-size: 10px; font-weight: 800; }
+.provider-google { color: #4285f4; background: #edf3ff; }
+.provider-github { color: #fff; background: #24292f; font-size: 8px; }
+.provider-facebook { color: #fff; background: #1877f2; font: 800 16px Georgia, serif; }
+.provider-phone { color: #557754; background: #edf3e9; }
+.auth-divider { display: flex; align-items: center; gap: 10px; margin-top: 2px; color: var(--landing-muted); font-size: 8px; text-transform: uppercase; letter-spacing: .7px; }
+.auth-divider::before,
+.auth-divider::after { height: 1px; flex: 1; content: ''; background: var(--landing-line); }
+.auth-phone-panel { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--landing-line); border-radius: 8px; background: var(--landing-bg); }
+.auth-phone-panel .field-label { margin: 0; }
+.auth-phone-actions { display: flex; align-items: center; gap: 10px; }
+.auth-phone-actions .button { min-height: 38px; }
+.auth-provider-back { padding: 7px 2px; border: 0; color: var(--landing-accent); background: transparent; font-size: 9px; }
 
 /* Public-page responsive layouts for tablet and small-screen navigation. */
 @media (max-width: 900px) {
