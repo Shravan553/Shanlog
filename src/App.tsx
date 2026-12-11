@@ -1026,7 +1026,7 @@ function CreateRecordModal({
           <div className="book-editor-layout">
             <div className="book-editor-main">
               <article className="book-paper">
-                <div className="book-paper-topline"><span>{type === 'article' ? 'CLIPPINGS & SOURCES' : type === 'case' ? 'RESEARCH NOTEBOOK' : 'PERSONAL NOTEBOOK'}</span><span>{formatDate(initialRecord?.createdAt?.toDate() ?? editorOpenedAt, { month: 'short', day: 'numeric', year: 'numeric' })}</span></div>
+                <div className="book-paper-topline"><span>{type === 'journal' ? 'JOURNAL NOTEBOOK' : type === 'article' ? 'CLIPPINGS & SOURCES' : type === 'case' ? 'RESEARCH NOTEBOOK' : type === 'note' ? 'CASE NOTEBOOK' : 'PERSONAL NOTEBOOK'}</span><span>{formatDate(initialRecord?.createdAt?.toDate() ?? editorOpenedAt, { month: 'short', day: 'numeric', year: 'numeric' })}</span></div>
                 {stickers.length > 0 && <div className="book-paper-stickers" aria-label="Selected stickers">{stickers.map((sticker) => <span key={sticker}>{sticker}</span>)}</div>}
                 <label className="book-title-label">{type === 'case' ? 'Research title' : type === 'article' ? 'Article headline' : type === 'note' ? 'Note title' : 'Journal title'}
                   <input className="book-title-input" autoFocus value={title} onChange={(event) => setTitle(event.target.value)} placeholder={type === 'case' ? 'Name this line of inquiry…' : type === 'article' ? 'Give this article a headline…' : 'Give this page a title…'} required />
@@ -1345,6 +1345,12 @@ function App() {
     return onAuthStateChanged(auth, (nextUser) => {
       setUser(nextUser)
       setAuthLoading(false)
+      if (nextUser) {
+        const publicHash = window.location.hash.slice(1)
+        if (['journal', 'research', 'articles', 'top', 'workspaces', 'features', 'contact', 'terms'].includes(publicHash)) {
+          window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`)
+        }
+      }
     })
   }, [])
 
