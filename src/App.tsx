@@ -99,6 +99,14 @@ interface WorkspaceStickyNote {
   id: string
   text: string
   color: string
+  position?: {
+    x: number
+    y: number
+  }
+  size?: {
+    width: number
+    height: number
+  }
 }
 
 interface WorkspaceAttachment {
@@ -759,6 +767,22 @@ function CreateRecordModal({
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [editorOpenedAt] = useState(() => new Date())
+  const activeStickyDrag = useRef<{
+    id: string
+    offsetX: number
+    offsetY: number
+    target: HTMLButtonElement
+    pointerId: number
+  } | null>(null)
+  const activeStickyResize = useRef<{
+    id: string
+    startX: number
+    startY: number
+    width: number
+    height: number
+    target: HTMLButtonElement
+    pointerId: number
+  } | null>(null)
   const isCaseItem = type === 'note'
   const handleRichTextChange = useCallback((text: string, html: string) => {
     setBody(text)
@@ -797,8 +821,120 @@ function CreateRecordModal({
       id: crypto.randomUUID(),
       text,
       color: stickyNoteColors[current.length % stickyNoteColors.length],
+      position: {
+        x: 280,
+        y: 110 + (current.length % 4) * 108,
+      },
+      size: {
+        width: 170,
+        height: 88,
+      },
     }])
     setStickyDraft('')
+  }
+
+  function startStickyDrag(noteId: string, event: React.PointerEvent<HTMLButtonElement>) {
+    const paper = event.currentTarget.closest('.book-paper') as HTMLElement | null
+    const card = event.currentTarget.closest('.sticky-note-card') as HTMLElement | null
+    if (!paper || !card) return
+
+    const paperRect = paper.getBoundingClientRect()
+    const cardRect = card.getBoundingClientRect()
+    activeStickyDrag.current = {
+      id: noteId,
+      offsetX: event.clientX - cardRect.left,
+      offsetY: event.clientY - cardRect.top,
+      target: event.currentTarget,
+      pointerId: event.pointerId,
+    }
+    event.currentTarget.setPointerCapture(event.pointerId)
+    event.preventDefault()
+
+    const noteIndex = stickyNotes.findIndex((note) => note.id === noteId)
+    const paperPosition = cardRect.left >= paperRect.left
+      ? cardRect.left - paperRect.left
+      : 280
+    if (!stickyNotes[noteIndex]?.position) {
+      setStickyNotes((current) => current.map((note, index) => index === noteIndex
+        ? { ...note, position: { x: paperPosition, y: 110 + (noteIndex % 4) * 108 } }
+        : note))
+    }
+  }
+
+  function moveStickyNote(noteId: string, event: React.PointerEvent<HTMLDivElement>) {
+    if (!activeStickyDrag.current || activeStickyDrag.current.id !== noteId) return
+    const paper = event.currentTarget.closest('.book-paper') as HTMLElement | null
+    if (!paper) return
+
+    const paperRect = paper.getBoundingClientRect()
+    const cardWidth = event.currentTarget.offsetWidth
+    const cardHeight = event.currentTarget.offsetHeight
+    const x = Math.min(
+      Math.max(event.clientX - paperRect.left - activeStickyDrag.current.offsetX, 12),
+      Math.max(12, paperRect.width - cardWidth - 12),
+    )
+    const y = Math.min(
+      Math.max(event.clientY - paperRect.top - activeStickyDrag.current.offsetY, 12),
+      Math.max(12, paperRect.height - cardHeight - 12),
+    )
+
+    setStickyNotes((current) => current.map((note) => note.id === noteId
+      ? { ...note, position: { x, y } }
+      : note))
+  }
+
+  function stopStickyDrag() {
+    const drag = activeStickyDrag.current
+    if (drag?.target.hasPointerCapture(drag.pointerId)) {
+      drag.target.releasePointerCapture(drag.pointerId)
+    }
+    activeStickyDrag.current = null
+  }
+
+  function startStickyResize(noteId: string, event: React.PointerEvent<HTMLButtonElement>) {
+    const card = event.currentTarget.closest('.sticky-note-card') as HTMLElement | null
+    if (!card) return
+    activeStickyResize.current = {
+      id: noteId,
+      startX: event.clientX,
+      startY: event.clientY,
+      width: card.offsetWidth,
+      height: card.offsetHeight,
+      target: event.currentTarget,
+      pointerId: event.pointerId,
+    }
+    event.currentTarget.setPointerCapture(event.pointerId)
+    event.preventDefault()
+  }
+
+  function resizeStickyNote(noteId: string, event: React.PointerEvent<HTMLDivElement>) {
+    const resize = activeStickyResize.current
+    if (!resize || resize.id !== noteId) return
+    const paper = event.currentTarget.closest('.book-paper') as HTMLElement | null
+    if (!paper) return
+
+    const cardRect = event.currentTarget.getBoundingClientRect()
+    const paperRect = paper.getBoundingClientRect()
+    const width = Math.min(
+      Math.max(resize.width + event.clientX - resize.startX, 120),
+      Math.max(120, paperRect.right - cardRect.left - 12),
+    )
+    const height = Math.min(
+      Math.max(resize.height + event.clientY - resize.startY, 72),
+      Math.max(72, paperRect.bottom - cardRect.top - 12),
+    )
+
+    setStickyNotes((current) => current.map((note) => note.id === noteId
+      ? { ...note, size: { width, height } }
+      : note))
+  }
+
+  function stopStickyResize() {
+    const resize = activeStickyResize.current
+    if (resize?.target.hasPointerCapture(resize.pointerId)) {
+      resize.target.releasePointerCapture(resize.pointerId)
+    }
+    activeStickyResize.current = null
   }
 
   function toggleSticker(sticker: string) {
@@ -919,6 +1055,59 @@ function CreateRecordModal({
                     <RichTextEditor initialContent={initialRecord?.bodyHtml || initialRecord?.body || '<p></p>'} ariaLabel={type === 'article' ? 'Article notes editor' : 'Entry editor'} onChange={handleRichTextChange} />
                   </Suspense>
                 </div>
+                {stickyNotes.length > 0 && (
+                  <div className="sticky-note-list book-paper-sticky-notes" aria-label="Sticky notes attached to this page">
+                    {stickyNotes.map((note, index) => {
+                      const fallbackPosition = { x: 280, y: 110 + (index % 4) * 108 }
+                      const position = note.position ?? fallbackPosition
+                      const size = note.size ?? { width: 170, height: 88 }
+                      return (
+                        <div
+                          className="sticky-note-card"
+                          key={note.id}
+                          style={{
+                            backgroundColor: note.color,
+                            left: `${position.x}px`,
+                            top: `${position.y}px`,
+                            width: `${size.width}px`,
+                            height: `${size.height}px`,
+                          }}
+                          onPointerMove={(event) => {
+                            moveStickyNote(note.id, event)
+                            resizeStickyNote(note.id, event)
+                          }}
+                          onPointerUp={() => {
+                            stopStickyDrag()
+                            stopStickyResize()
+                          }}
+                          onPointerCancel={() => {
+                            stopStickyDrag()
+                            stopStickyResize()
+                          }}
+                        >
+                          <button
+                            className="sticky-note-drag-handle"
+                            type="button"
+                            aria-label="Drag sticky note"
+                            title="Drag to move this sticky note"
+                            onPointerDown={(event) => startStickyDrag(note.id, event)}
+                          >
+                            <StickyNote size={12} /> <span>Move</span>
+                          </button>
+                          <textarea aria-label="Sticky note text" value={note.text} onChange={(event) => updateStickyNote(note.id, event.target.value)} rows={3} spellCheck />
+                          <button className="icon-button" type="button" aria-label="Remove sticky note" onClick={(event) => { event.preventDefault(); removeStickyNote(note.id) }}><X size={13} /></button>
+                          <button
+                            className="sticky-note-resize-handle"
+                            type="button"
+                            aria-label="Resize sticky note"
+                            title="Drag to resize this sticky note"
+                            onPointerDown={(event) => startStickyResize(note.id, event)}
+                          ><span /></button>
+                        </div>
+                      )
+                    })}
+                  </div>
+                )}
                 <div className="spellcheck-note">Spelling suggestions are provided by your browser.</div>
                 {error && <div className="form-error" role="alert">{error}</div>}
               </article>
@@ -932,16 +1121,10 @@ function CreateRecordModal({
                   <input type="url" value={attachmentLink} onChange={(event) => { const value = event.target.value; setAttachmentLink(value); if (value) { setFile(null); if (fileInputRef.current) fileInputRef.current.value = '' } }} placeholder="https://drive.google.com/…" />
                 </label>
               </section>
-              <section className="editor-side-card">
-                <div className="editor-side-heading"><span className="editor-side-icon sticky-icon"><StickyNote size={15} /></span><div><strong>Sticky notes</strong><small>Little reminders on this page</small></div></div>
-                <textarea className="sticky-note-compose" value={stickyDraft} onChange={(event) => setStickyDraft(event.target.value)} placeholder="Add a thought to remember…" rows={2} spellCheck />
+              <section className="editor-side-card sticky-note-composer-card">
+                <div className="editor-side-heading"><span className="editor-side-icon sticky-icon"><StickyNote size={15} /></span><div><strong>Sticky notes</strong><small>Add a reminder to this page</small></div></div>
+                <textarea className="sticky-note-compose" value={stickyDraft} onChange={(event) => setStickyDraft(event.target.value)} placeholder="Write a sticky note…" rows={2} spellCheck />
                 <button className="button button-quiet add-sticky-button" type="button" onClick={addStickyNote} disabled={!stickyDraft.trim()}><Plus size={14} /> Add sticky note</button>
-                <div className="sticky-note-list">
-                  {stickyNotes.map((note) => <div className="sticky-note-card" key={note.id} style={{ backgroundColor: note.color }}>
-                    <textarea aria-label="Sticky note text" value={note.text} onChange={(event) => updateStickyNote(note.id, event.target.value)} rows={3} spellCheck />
-                    <button className="icon-button" type="button" aria-label="Remove sticky note" onClick={() => removeStickyNote(note.id)}><X size={13} /></button>
-                  </div>)}
-                </div>
               </section>
               <section className="editor-side-card">
                 <div className="editor-side-heading"><span className="editor-side-icon sticker-icon">✨</span><div><strong>Stickers</strong><small>Add a little personality</small></div></div>
@@ -1912,14 +2095,32 @@ function RecordReaderPage({
           : hasBody
             ? <p className="reader-plain-content">{record.body}</p>
             : <p className="reader-empty-content">This entry has no written content yet.</p>}
+        {record.stickyNotes?.length ? (
+          <section className="reader-sticky-notes">
+            <span className="eyebrow">STICKY NOTES</span>
+            <div>
+              {record.stickyNotes.map((note) => (
+                <article
+                  key={note.id}
+                  className={note.position ? 'sticky-note-positioned' : ''}
+                  style={{
+                    backgroundColor: note.color,
+                    ...(note.position
+                      ? { left: `${note.position.x}px`, top: `${note.position.y}px` }
+                      : {}),
+                    ...(note.size
+                      ? { width: `${note.size.width}px`, height: `${note.size.height}px` }
+                      : {}),
+                  }}
+                >
+                  <StickyNote size={15} /><p>{note.text}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : null}
       </section>
       {record.stickers?.length ? <div className="reader-stickers" aria-label="Stickers">{record.stickers.map((sticker, index) => <span key={`${sticker}-${index}`}>{sticker}</span>)}</div> : null}
-      {record.stickyNotes?.length ? (
-        <section className="reader-sticky-notes">
-          <span className="eyebrow">STICKY NOTES</span>
-          <div>{record.stickyNotes.map((note) => <article key={note.id} style={{ backgroundColor: note.color }}><StickyNote size={15} /><p>{note.text}</p></article>)}</div>
-        </section>
-      ) : null}
       {record.tags?.length ? <div className="record-tags reader-tags">{record.tags.map((tag) => <span className="record-tag" key={tag}>{tag}</span>)}</div> : null}
       {record.type === 'article' && record.sourceUrl && <a className="reader-source-link" href={record.sourceUrl} target="_blank" rel="noreferrer"><Link2 size={14} /> Read the original article <ArrowUpRight size={14} /></a>}
     </article>

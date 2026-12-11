@@ -233,19 +233,20 @@
 .reader-attachment { margin: 0 0 20px; }
 .reader-attachment .attachment-preview { width: 100%; max-height: 520px; object-fit: contain; border-radius: 6px; background: #f6f5f0; }
 .reader-attachment .attachment-chip { display: inline-flex; max-width: 100%; }
-.record-reader-body { min-height: 100px; padding: 26px clamp(18px, 4vw, 46px); border: 1px solid #e7e2d5; border-radius: 5px; background: #fffdf7; box-shadow: inset 6px 0 0 #f4f0e5; }
+.record-reader-body { position: relative; min-height: 100px; padding: 26px clamp(18px, 4vw, 46px); border: 1px solid #e7e2d5; border-radius: 5px; background: #fffdf7; box-shadow: inset 6px 0 0 #f4f0e5; }
 .record-reader-rich-content.book-paper-content { min-height: 0; color: #3d473d; font: 17px/1.85 Georgia, 'Times New Roman', serif; }
 .record-reader-rich-content.book-paper-content h2 { margin: 19px 0 9px; }
 .record-reader-rich-content.book-paper-content p { margin: 0 0 15px; }
 .reader-plain-content { margin: 0; color: #3d473d; font: 17px/1.85 Georgia, 'Times New Roman', serif; white-space: pre-wrap; overflow-wrap: anywhere; }
 .reader-empty-content, .reader-loading { margin: 0; color: #858b7f; font-size: 11px; }
 .reader-stickers { display: flex; gap: 8px; margin-top: 16px; font-size: 23px; }
-.reader-sticky-notes { margin-top: 24px; }
+.reader-sticky-notes { margin-top: 22px; padding-top: 16px; border-top: 1px dashed #ddd7c7; }
 .reader-sticky-notes > .eyebrow { color: #879481; }
 .reader-sticky-notes > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 10px; }
 .reader-sticky-notes article { min-height: 90px; padding: 13px; border: 1px solid #e5e0d1; border-radius: 4px; color: #615b4b; box-shadow: 0 3px 8px #26271a0b; }
 .reader-sticky-notes article svg { opacity: .7; }
 .reader-sticky-notes article p { margin: 8px 0 0; font: 12px/1.55 var(--serif); white-space: pre-wrap; }
+.reader-sticky-notes article.sticky-note-positioned { position: absolute; z-index: 4; width: 170px; min-height: 90px; border: 0; box-shadow: 2px 5px 12px #37311a24; transform: rotate(-1deg); }
 .reader-tags { margin-top: 18px; }
 .reader-source-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; color: #637d68; font-size: 10px; text-decoration: none; }
 .reader-source-link:hover { color: #3c6348; text-decoration: underline; }
@@ -728,6 +729,15 @@
 .format-clear-button:hover { color: #52674f; }
 .book-paper-writing { min-height: 360px; padding: 12px 13px 15px; border: 1px solid #e7e5dc; border-top: 0; border-radius: 0 0 6px 6px; background-color: #fffefa; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, #dce5d333 32px); }
 .book-paper-content { min-height: 325px; outline: 0; color: #3d473d; font: 16px/2 Georgia, 'Times New Roman', serif; overflow-wrap: anywhere; }
+.book-paper-sticky-notes { position: static; display: block; }
+.book-paper-sticky-notes .sticky-note-card { position: absolute; z-index: 8; min-width: 120px; min-height: 72px; padding: 26px 28px 8px 10px; border: 1px solid #dfd8bd55; box-shadow: 2px 7px 14px #37311a24; transform: rotate(-1deg); touch-action: none; user-select: none; }
+.book-paper-sticky-notes .sticky-note-card:nth-child(even) { transform: rotate(1deg); }
+.book-paper-sticky-notes .sticky-note-card textarea { width: 100%; height: calc(100% - 18px); min-height: 48px; cursor: text; user-select: text; resize: none; }
+.sticky-note-drag-handle { position: absolute; left: 7px; top: 5px; display: inline-flex; align-items: center; gap: 4px; height: 18px; padding: 0 4px; border: 0; color: #756a50; background: transparent; font-size: 8px; cursor: grab; touch-action: none; }
+.sticky-note-drag-handle:active { cursor: grabbing; }
+.sticky-note-resize-handle { position: absolute; right: 2px; bottom: 2px; width: 18px; height: 18px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; cursor: nwse-resize; touch-action: none; }
+.sticky-note-resize-handle span { width: 8px; height: 8px; border-right: 2px solid #81785f; border-bottom: 2px solid #81785f; }
+.sticky-note-composer-card { border-top: 3px solid #dfd09a; }
 .book-paper-content p { margin: 0 0 12px; }
 .book-paper-content h2 { margin: 12px 0 7px; color: #39483a; font: 23px/1.35 var(--serif); }
 .book-paper-content ul, .book-paper-content ol { padding-left: 25px; }
