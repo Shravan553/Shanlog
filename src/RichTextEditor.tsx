@@ -103,6 +103,19 @@ function RichTextToolbar({ editor }: { editor: Editor | null }) {
     selectionBeforeToolbar.current = null
   }
 
+  function clearSelectedText() {
+    if (!currentEditor) return
+    const selection = selectionBeforeToolbar.current
+    if (!selection || selection.from === selection.to) return
+
+    currentEditor.chain()
+      .focus()
+      .setTextSelection(selection)
+      .deleteSelection()
+      .run()
+    selectionBeforeToolbar.current = null
+  }
+
   return (
     <div className="rich-text-toolbar" role="toolbar" aria-label="Writing tools" onMouseDown={rememberEditorSelection} onFocusCapture={rememberEditorSelection}>
       <button className={`format-button${editor.isActive('bold') ? ' format-active' : ''}`} type="button" aria-label="Bold" aria-pressed={editor.isActive('bold')} title="Bold" onClick={() => editor.chain().focus().toggleBold().run()}><Bold size={16} /></button>
@@ -126,14 +139,21 @@ function RichTextToolbar({ editor }: { editor: Editor | null }) {
         <option value="Verdana">Rounded</option>
       </select></label>
       <label className="color-picker" title="Text color"><span className="sr-only">Text color</span><input type="color" aria-label="Text color" defaultValue="#384438" onChange={(event) => editor.chain().focus().setColor(event.target.value).run()} /></label>
-      <label className="highlight-color-picker" title="Highlight color"><Highlighter size={15} /><select aria-label="Highlight color" value={highlightColor} onChange={(event) => setHighlightColor(event.target.value)}>
+      <label className="highlight-color-picker" title="Highlight color"><Highlighter size={15} /><select aria-label="Highlight color" value={highlightColor} onChange={(event) => {
+        const selectedColor = event.target.value
+        setHighlightColor(selectedColor)
+        if (selectionBeforeToolbar.current) {
+          currentEditor.chain().setTextSelection(selectionBeforeToolbar.current).setHighlight({ color: selectedColor }).run()
+          selectionBeforeToolbar.current = null
+        }
+      }}>
         <option value="#fff0a8">Yellow highlight</option>
         <option value="#cfe9bd">Green highlight</option>
         <option value="#cfe5fb">Blue highlight</option>
         <option value="#f6cedb">Pink highlight</option>
       </select></label>
-      <button className={`format-button${editor.isActive('highlight') ? ' format-active' : ''}`} type="button" aria-label="Apply highlight" aria-pressed={editor.isActive('highlight')} title="Apply highlight" onClick={applyHighlight}><Highlighter size={16} /></button>
-      <button className="format-clear-button" type="button" onClick={() => editor.chain().focus().unsetAllMarks().clearNodes().run()}>Clear</button>
+      <button className={`format-button${editor.isActive('highlight') ? ' format-active' : ''}`} type="button" aria-label="Apply highlight" aria-pressed={editor.isActive('highlight')} title="Apply highlight" onMouseDown={(event) => { event.preventDefault(); rememberEditorSelection() }} onClick={applyHighlight}><Highlighter size={16} /></button>
+      <button className="format-clear-button" type="button" aria-label="Clear selected text" onMouseDown={(event) => { event.preventDefault(); rememberEditorSelection() }} onClick={clearSelectedText}>Clear</button>
     </div>
   )
 }

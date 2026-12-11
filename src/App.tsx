@@ -42,7 +42,6 @@ import {
   LockKeyhole,
   LogOut,
   Mail,
-  Menu,
   MoreHorizontal,
   Moon,
   Newspaper,
@@ -267,6 +266,18 @@ function AuthScreen({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: () 
   const [contactEmail, setContactEmail] = useState('')
   const [contactMessage, setContactMessage] = useState('')
   const [contactStatus, setContactStatus] = useState('')
+  const [landingMenuOpen, setLandingMenuOpen] = useState(false)
+
+  useEffect(() => {
+    if (!landingMenuOpen) return
+
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape') setLandingMenuOpen(false)
+    }
+
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [landingMenuOpen])
 
   // Keep the public hash route and the page's scroll position in sync.
   useEffect(() => {
@@ -358,18 +369,27 @@ function AuthScreen({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: () 
           <span className="brand-mark"><BookOpen size={19} /></span>
           <span>shanlog<small>A PRIVATE DESK FOR YOUR THOUGHTS</small></span>
         </a>
-        <nav className="landing-nav" aria-label="Explore Shanlog">
-          <a href="#journal">Journal</a>
-          <a href="#research">Research</a>
-          <a href="#articles">Articles</a>
-          <a href="#features">Features</a>
-          <a href="#contact">Contact</a>
-          <a href="#terms">Terms</a>
+        <nav className={`landing-nav${landingMenuOpen ? ' landing-nav-open' : ''}`} aria-label="Explore Shanlog">
+          <a href="#journal" onClick={() => setLandingMenuOpen(false)}>Journal</a>
+          <a href="#research" onClick={() => setLandingMenuOpen(false)}>Research</a>
+          <a href="#articles" onClick={() => setLandingMenuOpen(false)}>Articles</a>
+          <a href="#features" onClick={() => setLandingMenuOpen(false)}>Features</a>
+          <a href="#contact" onClick={() => setLandingMenuOpen(false)}>Contact</a>
+          <a href="#terms" onClick={() => setLandingMenuOpen(false)}>Terms</a>
         </nav>
         <div className="landing-header-actions">
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <button className="landing-signin" type="button" onClick={() => openAuth('login')}>Sign in</button>
           <button className="button button-primary landing-header-cta" type="button" onClick={() => openAuth('register')}>Create account <ArrowUpRight size={15} /></button>
+          <button
+            className={`landing-mobile-menu${landingMenuOpen ? ' is-open' : ''}`}
+            type="button"
+            aria-label={landingMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={landingMenuOpen}
+            onClick={() => setLandingMenuOpen((open) => !open)}
+          >
+            <span aria-hidden="true"><span /><span /><span /></span>
+          </button>
         </div>
       </header>
 
@@ -1105,6 +1125,17 @@ function App() {
   const [operationWarning, setOperationWarning] = useState('')
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const purgingExpiredRecords = useRef(false)
+
+  useEffect(() => {
+    if (!mobileNavOpen) return
+
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape') setMobileNavOpen(false)
+    }
+
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [mobileNavOpen])
   const displayName = user && profileOverride?.uid === user.uid
     ? profileOverride.name
     : user?.displayName || user?.email || 'Me'
@@ -1588,7 +1619,7 @@ function App() {
       {mobileNavOpen && <button className="sidebar-scrim" aria-label="Close navigation" onClick={() => setMobileNavOpen(false)} />}
       <main className="main-area">
         <header className="topbar">
-          <div className="breadcrumbs"><button className="mobile-menu icon-button" aria-label="Open menu" onClick={() => setMobileNavOpen(true)}><Menu size={19} /></button><span>Shanlog</span><span className="crumb-separator">/</span><strong>{readingRecord ? kindLabels[readingRecord.type] : activeCase ? 'Research project' : pageLabels[page]}</strong></div>
+          <div className="breadcrumbs"><button className={`mobile-menu icon-button${mobileNavOpen ? ' is-open' : ''}`} aria-label={mobileNavOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileNavOpen} onClick={() => setMobileNavOpen((open) => !open)}><span className="menu-lines" aria-hidden="true"><span /><span /><span /></span></button><span>Shanlog</span><span className="crumb-separator">/</span><strong>{readingRecord ? kindLabels[readingRecord.type] : activeCase ? 'Research project' : pageLabels[page]}</strong></div>
           <div className="topbar-actions"><div className="secure-label"><span /> PRIVATE WORKSPACE</div><ThemeToggle theme={theme} onToggle={toggleTheme} />{page !== 'settings' && page !== 'trash' && <button className="button button-primary topbar-create" onClick={() => openCreate(activeCase ? 'note' : page === 'cases' ? 'case' : page === 'articles' ? 'article' : 'journal', activeCase?.id)}><Plus size={17} /> <span>New {activeCase ? 'note' : page === 'cases' ? 'project' : page === 'articles' ? 'article' : 'entry'}</span></button>}</div>
         </header>
         <div className="content-wrap">

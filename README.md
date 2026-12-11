@@ -1,5 +1,7 @@
 # Shanlog
 
+Live app: [shanlog.web.app](https://shanlog.web.app)
+
 A private journal and research workspace built with React, TypeScript, Vite, Firebase Authentication/Firestore, and Supabase Storage. Its public welcome page links to dedicated Journal, Research, and Newspaper Articles information pages, each with an original illustration, provides Terms and Conditions that users accept when registering, and includes a contact form that opens a prefilled Gmail draft. Entries open in a book-inspired full-page editor with rich text formatting, browser spellchecking, sticky notes, and stickers. Articles can be saved with an image or clipping, publication details, source link, and key takeaway; case notes are added from inside a research project. Accounts can also organize records with tags and pins, browse a calendar, restore items from Trash, export data as JSON, Markdown, or PDF, change their nickname, request a secure password-reset email, choose a light or dark appearance, and upload images or PDFs directly from the website.
 
 ## Run locally
