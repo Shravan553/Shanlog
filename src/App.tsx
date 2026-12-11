@@ -13,13 +13,6 @@ import {
   type Timestamp,
 } from 'firebase/firestore'
 import {
-  FacebookAuthProvider,
-  GithubAuthProvider,
-  GoogleAuthProvider,
-  RecaptchaVerifier,
-  signInWithPhoneNumber,
-  signInWithPopup,
-  type ConfirmationResult,
   createUserWithEmailAndPassword,
   onAuthStateChanged,
   sendPasswordResetEmail,
@@ -277,12 +270,6 @@ function AuthScreen({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: () 
   const [resetBusy, setResetBusy] = useState(false)
   const [resetError, setResetError] = useState('')
   const [resetMessage, setResetMessage] = useState('')
-  const [providerBusy, setProviderBusy] = useState<'google' | 'github' | 'facebook' | 'phone' | null>(null)
-  const [phoneNumber, setPhoneNumber] = useState('')
-  const [phoneCode, setPhoneCode] = useState('')
-  const [phoneStep, setPhoneStep] = useState<'idle' | 'number' | 'code'>('idle')
-  const phoneConfirmation = useRef<ConfirmationResult | null>(null)
-  const phoneVerifier = useRef<RecaptchaVerifier | null>(null)
   const [contactName, setContactName] = useState('')
   const [contactEmail, setContactEmail] = useState('')
   const [contactMessage, setContactMessage] = useState('')
@@ -364,96 +351,6 @@ function AuthScreen({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: () 
       setError(messageFrom(caught))
     } finally {
       setBusy(false)
-    }
-  }
-
-  async function signInWithProvider(provider: 'google' | 'github' | 'facebook') {
-    setError('')
-    if (!auth) {
-      setError('Firebase is not configured. Add your project settings to the .env file.')
-      return
-    }
-    if (mode === 'register' && !termsAccepted) {
-      setError('Please accept the Terms and Conditions before creating an account.')
-      return
-    }
-
-    const authProvider = provider === 'google'
-      ? new GoogleAuthProvider()
-      : provider === 'github'
-        ? new GithubAuthProvider()
-        : new FacebookAuthProvider()
-    if (provider === 'google') authProvider.addScope('email')
-    if (provider === 'github') authProvider.addScope('read:user')
-    if (provider === 'facebook') authProvider.addScope('email')
-
-    setProviderBusy(provider)
-    try {
-      await signInWithPopup(auth, authProvider)
-    } catch (caught) {
-      setError(messageFrom(caught))
-    } finally {
-      setProviderBusy(null)
-    }
-  }
-
-  async function sendPhoneCode() {
-    setError('')
-    if (!auth) {
-      setError('Firebase is not configured. Add your project settings to the .env file.')
-      return
-    }
-    if (mode === 'register' && !termsAccepted) {
-      setError('Please accept the Terms and Conditions before creating an account.')
-      return
-    }
-
-    const normalizedPhone = phoneNumber.trim()
-    if (!normalizedPhone.startsWith('+') || normalizedPhone.length < 8) {
-      setError('Enter your phone number in international format, for example +1 202 555 0125.')
-      return
-    }
-
-    setProviderBusy('phone')
-    try {
-      phoneVerifier.current?.clear()
-      phoneVerifier.current = new RecaptchaVerifier(auth, 'phone-recaptcha', {
-        size: 'invisible',
-        callback: () => undefined,
-        'expired-callback': () => setError('The phone verification challenge expired. Try again.'),
-      })
-      const confirmation = await signInWithPhoneNumber(auth, normalizedPhone, phoneVerifier.current)
-      phoneConfirmation.current = confirmation
-      setPhoneStep('code')
-    } catch (caught) {
-      phoneVerifier.current?.clear()
-      phoneVerifier.current = null
-      setError(messageFrom(caught))
-    } finally {
-      setProviderBusy(null)
-    }
-  }
-
-  async function verifyPhoneCode() {
-    setError('')
-    if (!phoneConfirmation.current) {
-      setError('Request a new verification code first.')
-      return
-    }
-    if (!phoneCode.trim()) {
-      setError('Enter the 6-digit verification code.')
-      return
-    }
-
-    setProviderBusy('phone')
-    try {
-      await phoneConfirmation.current.confirm(phoneCode.trim())
-      phoneConfirmation.current = null
-      setPhoneStep('idle')
-    } catch (caught) {
-      setError(messageFrom(caught))
-    } finally {
-      setProviderBusy(null)
     }
   }
 
@@ -660,58 +557,6 @@ function AuthScreen({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: () 
               </div>
             )}
             {error && <div className="form-error" role="alert">{error}</div>}
-            <div className="auth-provider-section">
-              <div className="auth-provider-grid">
-                <button className="auth-provider-button" type="button" disabled={!isFirebaseConfigured || providerBusy !== null} onClick={() => void signInWithProvider('google')}>
-                  <span className="provider-mark provider-google">G</span>
-                  {providerBusy === 'google' ? 'Connecting…' : 'Google'}
-                </button>
-                <button className="auth-provider-button" type="button" disabled={!isFirebaseConfigured || providerBusy !== null} onClick={() => void signInWithProvider('github')}>
-                  <span className="provider-mark provider-github">GH</span>
-                  {providerBusy === 'github' ? 'Connecting…' : 'GitHub'}
-                </button>
-                <button className="auth-provider-button" type="button" disabled={!isFirebaseConfigured || providerBusy !== null} onClick={() => void signInWithProvider('facebook')}>
-                  <span className="provider-mark provider-facebook">f</span>
-                  {providerBusy === 'facebook' ? 'Connecting…' : 'Facebook'}
-                </button>
-              </div>
-              {phoneStep === 'idle' ? (
-                <button className="auth-phone-button" type="button" disabled={!isFirebaseConfigured || providerBusy !== null} onClick={() => { setError(''); setPhoneStep('number') }}>
-                  <span className="provider-mark provider-phone">#</span>
-                  Continue with phone number
-                </button>
-              ) : (
-                <div className="auth-phone-panel">
-                  {phoneStep === 'number' ? (
-                    <>
-                      <label className="field-label">Phone number
-                        <input type="tel" autoComplete="tel" value={phoneNumber} onChange={(event) => setPhoneNumber(event.target.value)} placeholder="+1 202 555 0125" />
-                      </label>
-                      <div className="auth-phone-actions">
-                        <button className="button button-primary" type="button" disabled={providerBusy === 'phone'} onClick={() => void sendPhoneCode()}>
-                          {providerBusy === 'phone' ? 'Sending…' : 'Send code'}
-                        </button>
-                        <button className="auth-provider-back" type="button" onClick={() => { phoneVerifier.current?.clear(); phoneVerifier.current = null; setPhoneStep('idle') }}>Back</button>
-                      </div>
-                    </>
-                  ) : (
-                    <>
-                      <label className="field-label">Verification code
-                        <input inputMode="numeric" autoComplete="one-time-code" value={phoneCode} onChange={(event) => setPhoneCode(event.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="6-digit code" />
-                      </label>
-                      <div className="auth-phone-actions">
-                        <button className="button button-primary" type="button" disabled={providerBusy === 'phone'} onClick={() => void verifyPhoneCode()}>
-                          {providerBusy === 'phone' ? 'Checking…' : 'Verify and sign in'}
-                        </button>
-                        <button className="auth-provider-back" type="button" onClick={() => { setPhoneCode(''); setPhoneStep('number') }}>Change number</button>
-                      </div>
-                    </>
-                  )}
-                  <div id="phone-recaptcha" />
-                </div>
-              )}
-              <div className="auth-divider"><span>or use email</span></div>
-            </div>
             <form onSubmit={submit} className="auth-form">
               {mode === 'register' && (
                 <label className="field-label">Your name
